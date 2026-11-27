@@ -8,4 +8,6 @@ public final class Stats {
     public record NoteStat(String note, int attempts, int correct, double accuracy, Integer avgMs) {}
 
     public record Confusion(String target, String pressed, int count) {}
+
+    public record Daily(String day, int attempts, int correct, double accuracy, Integer avgMs) {}
 }

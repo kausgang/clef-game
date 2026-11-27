@@ -1,4 +1,4 @@
-// Calls go through the Vite dev proxy (/api -> http://localhost:8080).
+// Calls go through a same-origin proxy: Vite (dev) or nginx (Docker) forwards /api to Spring Boot.
 const json = { 'Content-Type': 'application/json' };
 
 // Fire-and-forget: the quiz keeps working if the backend is offline.
@@ -12,6 +12,6 @@ const get = (path) =>
   });
 
 export const fetchStats = () =>
-  Promise.all([get('/stats/summary'), get('/stats/notes'), get('/stats/confusions')]);
+  Promise.all([get('/stats/summary'), get('/stats/notes'), get('/stats/confusions'), get('/stats/daily')]);
 
 export const resetStats = () => fetch('/api/attempts', { method: 'DELETE' });

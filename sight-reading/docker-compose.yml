@@ -1,0 +1,19 @@
+# Frontend only: the Spring Boot API keeps running on your host (mvn spring-boot:run, port 8080).
+services:
+  ui:                       # production build served by nginx  ->  http://localhost:3000
+    build: ./frontend
+    ports: ["3000:80"]
+    environment:
+      BACKEND_URL: http://host.docker.internal:8080
+    extra_hosts: ["host.docker.internal:host-gateway"]
+
+  ui-dev:                   # hot-reload dev server              ->  http://localhost:5173
+    profiles: ["dev"]
+    image: node:20-alpine
+    working_dir: /app
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+    volumes: ["./frontend:/app", "/app/node_modules"]
+    ports: ["5173:5173"]
+    environment:
+      API_TARGET: http://host.docker.internal:8080
+    extra_hosts: ["host.docker.internal:host-gateway"]

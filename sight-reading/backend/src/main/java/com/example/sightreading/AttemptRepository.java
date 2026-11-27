@@ -61,4 +61,24 @@ public class AttemptRepository {
                 ORDER BY n DESC LIMIT 10""",
                 (rs, i) -> new Stats.Confusion(rs.getString(1), rs.getString(2), rs.getInt(3)));
     }
+
+    /** Most recent 14 days with activity, newest first (days are UTC). */
+    public List<Stats.Daily> daily() {
+        return jdbc.query("""
+                SELECT substr(created_at, 1, 10) AS day,
+                       COUNT(*) AS attempts,
+                       SUM(correct) AS correct,
+                       ROUND(100.0 * SUM(correct) / COUNT(*), 1) AS accuracy,
+                       ROUND(AVG(CASE WHEN correct = 1 THEN response_ms END)) AS avg_ms
+                FROM attempt
+                GROUP BY day
+                ORDER BY day DESC
+                LIMIT 14""",
+                (rs, i) -> {
+                    int avg = rs.getInt("avg_ms");
+                    Integer avgMs = rs.wasNull() ? null : avg;
+                    return new Stats.Daily(rs.getString("day"), rs.getInt("attempts"), rs.getInt("correct"),
+                            rs.getDouble("accuracy"), avgMs);
+                });
+    }
 }

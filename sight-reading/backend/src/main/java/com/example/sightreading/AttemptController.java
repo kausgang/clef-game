@@ -41,4 +41,9 @@ public class AttemptController {
     public List<Stats.Confusion> confusions() {
         return repo.confusions();
     }
+
+    @GetMapping("/stats/daily")
+    public List<Stats.Daily> daily() {
+        return repo.daily();
+    }
 }

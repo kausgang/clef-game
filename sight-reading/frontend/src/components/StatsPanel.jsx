@@ -1,30 +1,7 @@
-import { useCallback, useEffect, useState } from 'react';
-import { fetchStats, resetStats } from '../api';
-
-export default function StatsPanel({ refreshKey }) {
-  const [data, setData] = useState(null);
-  const [offline, setOffline] = useState(false);
-
-  const load = useCallback(() => {
-    fetchStats()
-      .then(([summary, notes, confusions]) => {
-        setData({ summary, notes, confusions });
-        setOffline(false);
-      })
-      .catch(() => setOffline(true));
-  }, []);
-
-  useEffect(() => {
-    load();
-  }, [load, refreshKey]);
-
-  const reset = () => {
-    if (window.confirm('Delete all saved attempts?')) resetStats().then(load);
-  };
-
+export default function StatsPanel({ stats, offline, onReset }) {
   if (offline) return <div className="panel hint">Backend offline – answers are not being saved.</div>;
-  if (!data) return null;
-  const { summary, notes, confusions } = data;
+  if (!stats) return null;
+  const { summary, notes, confusions, daily } = stats;
 
   return (
     <div className="panel">
@@ -33,7 +10,7 @@ export default function StatsPanel({ refreshKey }) {
         <span className="hint">
           {summary.attempts} presses · {summary.accuracy}% accurate · {summary.sessions} sessions
         </span>
-        <button onClick={reset}>Reset</button>
+        <button onClick={onReset}>Reset</button>
       </div>
 
       <h3>Weakest notes</h3>
@@ -54,6 +31,19 @@ export default function StatsPanel({ refreshKey }) {
               <li key={c.target + c.pressed}>{c.target} → pressed {c.pressed} ({c.count}×)</li>
             ))}
           </ul>
+        </>
+      )}
+
+      {daily.length > 0 && (
+        <>
+          <h3>Recent days</h3>
+          {daily.slice(0, 7).map((d) => (
+            <div className="row" key={d.day}>
+              <b className="day">{d.day.slice(5)}</b>
+              <div className="meter"><i style={{ width: d.accuracy + '%' }} /></div>
+              <span>{d.accuracy}% · {d.attempts} presses{d.avgMs != null && ` · ${(d.avgMs / 1000).toFixed(1)}s`}</span>
+            </div>
+          ))}
         </>
       )}
     </div>
