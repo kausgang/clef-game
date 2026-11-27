@@ -20,7 +20,7 @@ class WhiteKey extends React.Component {
         ref={this.keyValue}
         // onClick={this.handleClick}
       >
-        <audio src={"MP3/" + this.props.datanote + ".mp3"}></audio>
+        <audio src={"MP3/" + props.datanote + ".mp3"}></audio>
       </div>
     );
   }
