@@ -17,3 +17,10 @@ services:
     environment:
       API_TARGET: http://host.docker.internal:8080
     extra_hosts: ["host.docker.internal:host-gateway"]
+
+
+  backend:
+    build: ./backend
+    ports:
+      - 8080:8080
+      
