@@ -1,0 +1,156 @@
+@host=http://localhost:8080
+
+###
+# Health Check - Summary
+GET {{host}}/api/stats/summary
+Accept: application/json
+
+###
+
+# Note Statistics
+GET {{host}}/api/stats/notes
+Accept: application/json
+
+###
+
+# Common Confusions
+GET {{host}}/api/stats/confusions
+Accept: application/json
+
+###
+
+# Daily Statistics
+GET {{host}}/api/stats/daily
+Accept: application/json
+
+###
+
+# Record Correct Treble Attempt
+POST {{host}}/api/attempts
+Content-Type: application/json
+
+{
+  "sessionId": "session-001",
+  "mode": "PRACTICE",
+  "clef": "TREBLE",
+  "targetNote": "C4",
+  "pressedNote": "C4",
+  "correct": true,
+  "responseMs": 850
+}
+
+###
+
+# Record Incorrect Treble Attempt
+POST {{host}}/api/attempts
+Content-Type: application/json
+
+{
+  "sessionId": "session-001",
+  "mode": "PRACTICE",
+  "clef": "TREBLE",
+  "targetNote": "E4",
+  "pressedNote": "F4",
+  "correct": false,
+  "responseMs": 1200
+}
+
+###
+
+# Record Bass Clef Attempt
+POST {{host}}/api/attempts
+Content-Type: application/json
+
+{
+  "sessionId": "session-001",
+  "mode": "PRACTICE",
+  "clef": "BASS",
+  "targetNote": "G2",
+  "pressedNote": "G2",
+  "correct": true,
+  "responseMs": 700
+}
+
+###
+
+# Record Another Common Mistake
+POST {{host}}/api/attempts
+Content-Type: application/json
+
+{
+  "sessionId": "session-001",
+  "mode": "QUIZ",
+  "clef": "TREBLE",
+  "targetNote": "B4",
+  "pressedNote": "A4",
+  "correct": false,
+  "responseMs": 1500
+}
+
+###
+
+# Create Many Sample Records
+POST {{host}}/api/attempts
+Content-Type: application/json
+
+{
+  "sessionId": "session-002",
+  "mode": "QUIZ",
+  "clef": "TREBLE",
+  "targetNote": "D4",
+  "pressedNote": "D4",
+  "correct": true,
+  "responseMs": 600
+}
+
+###
+
+POST {{host}}/api/attempts
+Content-Type: application/json
+
+{
+  "sessionId": "session-002",
+  "mode": "QUIZ",
+  "clef": "TREBLE",
+  "targetNote": "F4",
+  "pressedNote": "E4",
+  "correct": false,
+  "responseMs": 1300
+}
+
+###
+
+POST {{host}}/api/attempts
+Content-Type: application/json
+
+{
+  "sessionId": "session-002",
+  "mode": "QUIZ",
+  "clef": "TREBLE",
+  "targetNote": "F4",
+  "pressedNote": "E4",
+  "correct": false,
+  "responseMs": 1100
+}
+
+###
+
+POST {{host}}/api/attempts
+Content-Type: application/json
+
+{
+  "sessionId": "session-002",
+  "mode": "QUIZ",
+  "clef": "TREBLE",
+  "targetNote": "F4",
+  "pressedNote": "E4",
+  "correct": false,
+  "responseMs": 1000
+}
+
+###
+
+# Delete All Attempts
+DELETE {{host}}/api/attempts
+
+###
