@@ -95,6 +95,17 @@ The backend still runs on your own machine (step 1); only the frontend is in Doc
 
 Tip: start with one hand, a narrow octave range, and no accidentals. Widen it as it gets easy.
 
+## Using it from another computer (for example a Chromebook)
+
+Run PrimaVista on one computer and open it from another on the same Wi-Fi or network.
+
+1. On the computer running the app, start the frontend with `npm run dev:lan` (instead of `npm run dev`). With Docker, add `HTTPS: "1"` under `environment:` for the frontend in `docker-compose.yml`.
+2. Find that computer's address on your network (for example `192.168.1.20`) and make sure its firewall allows port 5173.
+3. On the other computer, open `https://192.168.1.20:5173` (note the **https**). The browser warns that the certificate is not trusted, because it is self-signed. Choose Advanced, then Proceed. This is safe on your own network.
+4. Plug the MIDI keyboard into the computer where the **browser** is running (the Chromebook), not the one running the app. Click "Connect MIDI".
+
+Why https? Browsers only allow Web MIDI on secure pages (`https://` or `localhost`). Over plain `http://192.168...` the app shows "Web MIDI unsupported".
+
 ## Adding pieces
 
 Open `backend/src/main/java/app/ExerciseController.java` and add an entry to the `CLASSICS` map: a title, a time signature, one string per bar of `midi:beats` notes (middle C is 60; a quarter note is 1 beat), and one chord per bar (`C`, `F`, `G` or `Am`). Restart the backend. The piece appears in the "Source" menu.
