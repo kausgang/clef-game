@@ -1,0 +1,13 @@
+# Runs both halves in Docker: docker compose up --build  ->  http://localhost:5173
+services:
+  backend:
+    build: ./backend
+    ports: ["8080:8080"]
+  frontend:
+    build: ./frontend
+    ports: ["5173:5173"]
+    environment:
+      API_TARGET: http://backend:8080
+    depends_on: [backend]
+    volumes:
+      - ./frontend/src:/app/src
