@@ -33,7 +33,23 @@ public class ExerciseController {
             new String[]{"C","F","F","G","C","C","C","G"}});
     }
     static final Map<String, int[]> TRIADS = Map.of(
-        "C", new int[]{0,4,7}, "F", new int[]{5,9,0}, "G", new int[]{7,11,2}, "Am", new int[]{9,0,4});
+        "C", new int[]{0,4,7}, "F", new int[]{5,9,0}, "G", new int[]{7,11,2}, "Am", new int[]{9,0,4},
+        "D", new int[]{2,6,9}, "Dm", new int[]{2,5,9}, "Em", new int[]{4,7,11}, "Bm", new int[]{11,2,6});
+
+    static {
+        CLASSICS.put("Mary Had a Little Lamb (trad.)", new Object[]{"4/4",
+            new String[]{"64:1 62:1 60:1 62:1","64:1 64:1 64:2","62:1 62:1 62:2","64:1 67:1 67:2",
+                         "64:1 62:1 60:1 62:1","64:1 64:1 64:1 64:1","62:1 62:1 64:1 62:1","60:4"},
+            new String[]{"C","C","G","C","C","C","G","C"}});
+        CLASSICS.put("Frere Jacques (trad.)", new Object[]{"4/4",
+            new String[]{"60:1 62:1 64:1 60:1","60:1 62:1 64:1 60:1","64:1 65:1 67:2","64:1 65:1 67:2",
+                         "67:.5 69:.5 67:.5 65:.5 64:1 60:1","67:.5 69:.5 67:.5 65:.5 64:1 60:1","60:1 55:1 60:2","60:1 55:1 60:2"},
+            new String[]{"C","C","C","C","C","C","G","C"}});
+        CLASSICS.put("Au Clair de la Lune (trad.)", new Object[]{"4/4",
+            new String[]{"60:1 60:1 60:1 62:1","64:2 62:2","60:1 64:1 62:1 62:1","60:4",
+                         "60:1 60:1 60:1 62:1","64:2 62:2","60:1 64:1 62:1 62:1","60:4"},
+            new String[]{"C","C","G","C","C","C","G","C"}});
+    }
 
     // Left-hand triad, always inside C3-B3 (midi 48-59) so it sits on the bass staff
     static Chord chord(String name, boolean flats) {

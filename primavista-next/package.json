@@ -1,0 +1,13 @@
+{
+  "name": "primavista-next",
+  "private": true,
+  "version": "1.0.0",
+  "engines": { "node": ">=20.9.0" },
+  "scripts": { "dev": "next dev", "build": "next build", "start": "next start" },
+  "dependencies": {
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "vexflow": "4.2.5"
+  }
+}
