@@ -1,0 +1,25 @@
+:root{--ink:#1b2430;--paper:#fbfcfe;--bg:#e9edf3;--hl:#dbe6ff;--muted:#5b6675;--line:#c7cfdb}
+@media (prefers-color-scheme:dark){:root{--ink:#e8edf5;--paper:#18202b;--bg:#0f141b;--hl:#25375c;--muted:#9aa6b6;--line:#2c3746}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 40px}
+h1{font:600 32px/1.1 "Iowan Old Style","Palatino Linotype",Georgia,serif;margin:0}
+header p{margin:4px 0 16px;color:var(--muted)}
+.controls{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:12px}
+button,.file,select,input[type=number]{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:6px 12px}
+button{cursor:pointer}button:hover,.file:hover{border-color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible,.file:focus-within{outline:3px solid #2457d6;outline-offset:2px}
+.file{cursor:pointer}.file input{display:none}
+.primary{background:#2457d6;border-color:#2457d6;color:#fff;font-weight:600}
+.seg{display:flex}.seg button{border-radius:0}.seg button:first-child{border-radius:6px 0 0 6px}.seg button:last-child{border-radius:0 6px 6px 0}
+.seg .on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+input[type=number]{width:64px;padding:4px 6px}
+.tag{font-size:13px;color:#2f9e44}
+.msg{background:#fff1e6;color:#7a2e0b;border:1px solid #f0b894;border-radius:6px;padding:10px 12px}
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 0}
+.scroll{overflow-x:auto}
+.staff{display:block}.clef{fill:var(--ink);font-family:"Noto Music","Segoe UI Symbol","Apple Symbols",serif}
+.empty{padding:24px;color:var(--muted)}
+.status{margin:10px 2px;min-height:24px}
+.piano{width:100%;max-height:200px;display:block;margin-top:4px}
+footer{margin-top:18px;color:var(--muted);font-size:13px;max-width:80ch}
